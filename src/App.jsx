@@ -252,6 +252,8 @@ const App = () => {
                   src={conceptImg}
                   alt="AI Concept"
                   className="w-full object-cover h-[500px]"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <div className="absolute bottom-0 left-0 w-full bg-white/90 backdrop-blur-md p-6 border-t border-white/50">
                   <div className="flex items-center gap-4">
@@ -318,6 +320,8 @@ const App = () => {
                     src={feature.image}
                     alt={feature.title}
                     className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+                    loading="lazy"
+                    decoding="async"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent"></div>
                 </div>
@@ -342,7 +346,13 @@ const App = () => {
       {/* USP Focus: AI x English */}
       <section className="py-24 bg-slate-900 text-white overflow-hidden relative">
         <div className="absolute inset-0 z-0">
-          <img src={uspImg} alt="USP Background" className="w-full h-full object-cover opacity-30 mix-blend-overlay" />
+          <img
+            src={uspImg}
+            alt="USP Background"
+            className="w-full h-full object-cover opacity-30 mix-blend-overlay"
+            loading="lazy"
+            decoding="async"
+          />
           <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-900/95 to-blue-900/90"></div>
         </div>
 
@@ -449,7 +459,13 @@ const App = () => {
             ].map((item, idx) => (
               <div key={idx} className="bg-white rounded-3xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 group">
                 <div className="h-48 overflow-hidden relative">
-                  <img src={item.image} alt={item.title} className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" />
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-lg font-black text-slate-900 shadow-sm">
                     {item.step}
                   </div>
@@ -495,7 +511,7 @@ const App = () => {
               },
               {
                 q: "英語が全く話せなくても大丈夫ですか？",
-                a: "もちろんです。AI翻訳ツールを使いながら、日本語で指示を出して英語を生成するところから始めます。「英語を使う楽しさ」を知ることからスタートしますので、ご安心ください。"
+                a: "もちろんです。AI翻訳ツールを使いながら、少しずつ英語のコマンドに触れていくので、英語への苦手意識があるお子様にこそおすすめです。"
               },
               {
                 q: "プログラミング未経験ですが、ついていけますか？",
@@ -540,7 +556,13 @@ const App = () => {
       <section className="py-24 relative overflow-hidden">
         {/* Background Image with Overlay */}
         <div className="absolute inset-0 z-0">
-          <img src={ctaBg} alt="CTA Background" className="w-full h-full object-cover" />
+          <img
+            src={ctaBg}
+            alt="CTA Background"
+            className="w-full h-full object-cover"
+            loading="lazy"
+            decoding="async"
+          />
           <div className="absolute inset-0 bg-slate-900/80 mix-blend-multiply"></div>
           <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-slate-900/50"></div>
         </div>
