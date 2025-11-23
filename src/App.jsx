@@ -30,6 +30,12 @@ import featureResearch from './assets/images/feature_research.png';
 import featureEnglish from './assets/images/feature_english_v2.png';
 import featureProgramming from './assets/images/feature_programming_v2.png';
 import featureCreativity from './assets/images/feature_creation_v2.png';
+import ctaBg from './assets/images/cta_bg_rich.png';
+import roadmapStep1 from './assets/images/roadmap_step1.png';
+import roadmapStep2 from './assets/images/roadmap_step2.png';
+// Using existing feature images as fallbacks for now
+import roadmapStep3 from './assets/images/feature_creation_v2.png';
+import roadmapStep4 from './assets/images/feature_research.png';
 
 const App = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -390,55 +396,74 @@ const App = () => {
         </div>
       </section>
 
-      {/* Curriculum */}
-      <section id="curriculum" className="py-24 bg-slate-50">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Curriculum / Roadmap - Bright Design */}
+      <section id="curriculum" className="py-24 bg-slate-50 relative overflow-hidden">
+        {/* Decorative Background Elements */}
+        <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none">
+          <div className="absolute top-20 left-10 w-64 h-64 bg-blue-100 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob"></div>
+          <div className="absolute top-20 right-10 w-64 h-64 bg-purple-100 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-2000"></div>
+          <div className="absolute -bottom-8 left-20 w-64 h-64 bg-pink-100 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-4000"></div>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-20">
             <span className="text-blue-600 font-bold tracking-wider text-sm uppercase mb-2 block">Roadmap</span>
             <h2 className="text-4xl font-black text-slate-900 mb-6">「創造する側」に回る4つのステップ</h2>
-            <p className="text-slate-600 text-lg">AIを使いこなせば、誰でもクリエイターになれます</p>
+            <p className="text-slate-600 text-lg max-w-3xl mx-auto leading-relaxed">
+              これからの時代、AIを使えないことは最大のリスクです。<br className="hidden md:block" />
+              逆に、AIさえ味方につければ、英語も、プログラミングも、デザインも、勉強も、発想も、すべてが自由自在。<br className="hidden md:block" />
+              かつては考えられなかった「圧倒的な力」を、感受性豊かな今こそ手に入れましょう。
+            </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
               {
                 step: "01",
-                icon: <Globe className="w-8 h-8 text-blue-600" />,
+                icon: <Globe className="w-6 h-6 text-blue-600" />,
                 title: "AI × 英語学習",
-                desc: "AIを相手に英会話やチャットを実践。恥ずかしがらずにどんどん英語を使えます。"
+                desc: "AIを相手に英会話やチャットを実践。恥ずかしがらずにどんどん英語を使えます。",
+                image: roadmapStep1
               },
               {
                 step: "02",
-                icon: <Smartphone className="w-8 h-8 text-orange-600" />,
+                icon: <Smartphone className="w-6 h-6 text-orange-600" />,
                 title: "アプリ開発",
-                desc: "コードが書けなくても大丈夫。AIに指示を出して、自分だけのスマホアプリを作ります。"
+                desc: "コードが書けなくても大丈夫。AIに指示を出して、自分だけのスマホアプリを作ります。",
+                image: roadmapStep2
               },
               {
                 step: "03",
-                icon: <Layout className="w-8 h-8 text-indigo-600" />,
+                icon: <Layout className="w-6 h-6 text-indigo-600" />,
                 title: "Web制作",
-                desc: "デザインもコーディングもAIと協力。自分の作品や考えを世界に発信するサイトを構築します。"
+                desc: "デザインもコーディングもAIと協力。自分の作品や考えを世界に発信するサイトを構築します。",
+                image: roadmapStep3
               },
               {
                 step: "04",
-                icon: <Brain className="w-8 h-8 text-pink-600" />,
+                icon: <Brain className="w-6 h-6 text-pink-600" />,
                 title: "AI思考の獲得",
-                desc: "複雑な問題をAIに分解させたり、アイデアを広げたり。一生使える「頭の使い方」を学びます。"
+                desc: "複雑な問題をAIに分解させたり、アイデアを広げたり。一生使える「頭の使い方」を学びます。",
+                image: roadmapStep4
               }
             ].map((item, idx) => (
-              <div key={idx} className="relative group">
-                <div className="absolute inset-0 bg-gradient-to-br from-slate-100 to-white rounded-3xl transform transition-transform group-hover:scale-105 shadow-lg"></div>
-                <div className="relative bg-white rounded-3xl p-8 shadow-xl border border-slate-100 h-full flex flex-col hover:border-blue-200 transition-colors">
-                  <div className="text-5xl font-black text-slate-100 absolute top-4 right-4 select-none">{item.step}</div>
-                  <div className="mb-6 relative z-10">
-                    <div className="w-16 h-16 bg-slate-50 rounded-2xl flex items-center justify-center mb-6 shadow-inner">
+              <div key={idx} className="bg-white rounded-3xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 group">
+                <div className="h-48 overflow-hidden relative">
+                  <img src={item.image} alt={item.title} className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" />
+                  <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-lg font-black text-slate-900 shadow-sm">
+                    {item.step}
+                  </div>
+                </div>
+                <div className="p-6">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center">
                       {item.icon}
                     </div>
-                    <h3 className="text-xl font-bold text-slate-900 mb-3">{item.title}</h3>
-                    <p className="text-slate-600 text-sm leading-relaxed">
-                      {item.desc}
-                    </p>
+                    <h3 className="text-lg font-bold text-slate-900">{item.title}</h3>
                   </div>
+                  <p className="text-slate-600 text-sm leading-relaxed">
+                    {item.desc}
+                  </p>
                 </div>
               </div>
             ))}
@@ -455,56 +480,100 @@ const App = () => {
           </div>
 
           <div className="space-y-4">
-            {faqs.map((faq, idx) => (
-              <div key={idx} className="border border-slate-200 rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-md hover:border-blue-200 bg-slate-50">
-                <button
-                  onClick={() => toggleFaq(idx)}
-                  className="w-full px-8 py-6 text-left flex justify-between items-center focus:outline-none bg-white"
-                >
-                  <span className="font-bold text-slate-800 text-lg flex items-center gap-4">
-                    <span className="text-blue-600 font-black text-xl">Q.</span>
-                    {faq.q}
-                  </span>
-                  {openFaq === idx ? (
-                    <ChevronUp className="w-5 h-5 text-blue-500" />
-                  ) : (
-                    <ChevronDown className="w-5 h-5 text-slate-400" />
-                  )}
-                </button>
-                <div
-                  className={`overflow-hidden transition-all duration-300 ease-in-out ${openFaq === idx ? 'max-h-48 opacity-100' : 'max-h-0 opacity-0'
-                    }`}
-                >
-                  <div className="px-8 py-6 bg-slate-50 text-slate-600 leading-relaxed border-t border-slate-100 flex items-start gap-4">
-                    <span className="text-red-500 font-black text-xl mt-0.5">A.</span>
-                    {faq.a}
-                  </div>
-                </div>
+            {[
+              {
+                q: "AI学習で本当に英語力が身につきますか？",
+                a: "はい、身につきます。AIは24時間いつでも英会話の相手になり、発音や文法のミスを即座にフィードバックしてくれます。恥ずかしがらずに話せるため、発話量が圧倒的に増え、結果として上達が早まります。"
+              },
+              {
+                q: "パソコン（PC）を購入する必要はありますか？",
+                a: "いいえ、必須ではありません。教室には最新のPCを完備しております。ご自宅での学習用にはタブレットでも十分対応可能なカリキュラムをご用意しておりますので、まずは手持ちのデバイスで始めていただけます。"
+              },
+              {
+                q: "オンラインでの受講は可能ですか？",
+                a: "はい、完全オンライン対応です。Zoom等のツールを使用し、画面共有を行いながら講師が丁寧にサポートします。全国どこからでも、通学と同じクオリティの授業を受けていただけます。"
+              },
+              {
+                q: "英語が全く話せなくても大丈夫ですか？",
+                a: "もちろんです。AI翻訳ツールを使いながら、日本語で指示を出して英語を生成するところから始めます。「英語を使う楽しさ」を知ることからスタートしますので、ご安心ください。"
+              },
+              {
+                q: "プログラミング未経験ですが、ついていけますか？",
+                a: "はい、大丈夫です。当塾では「コードを書かない（ノーコード）」開発や、AIにコードを書かせる手法を中心としています。論理的な考え方さえあれば、誰でもアプリを作ることができます。"
+              },
+              {
+                q: "親が英語やITに詳しくなくてもサポートできますか？",
+                a: "はい、保護者様の専門知識は不要です。学習の進捗は定期的にレポートで共有し、ご家庭での声かけのポイントなどもアドバイスさせていただきます。"
+              },
+              {
+                q: "対象年齢は何歳からですか？",
+                a: "主に小学生（3年生〜）から中学生を対象としていますが、やる気があれば小学1年生からでも受講可能です。まずは無料体験で適性をご確認ください。"
+              },
+              {
+                q: "他の英会話スクールとの違いは何ですか？",
+                a: "「英語を学ぶ」のではなく「英語で何かを作る」ことに重点を置いている点です。AIという強力な武器を使いこなす過程で、実践的な英語力が自然と身につくカリキュラムになっています。"
+              },
+              {
+                q: "宿題はありますか？",
+                a: "基本的には「作りたいものを作る」プロジェクトベースの課題が出ますが、AIを使えば短時間で楽しく取り組める内容です。やらされる宿題ではなく、やりたくなる創作活動です。"
+              },
+              {
+                q: "費用はどのくらいかかりますか？",
+                a: "月謝制となっております。コースや受講回数によって異なりますので、詳しくは無料体験授業の際にご説明させていただきます。無理な勧誘は一切ございません。"
+              }
+            ].map((item, idx) => (
+              <div key={idx} className="border border-slate-200 rounded-2xl p-6 hover:border-blue-300 transition-colors bg-slate-50 hover:bg-white">
+                <h3 className="font-bold text-lg text-slate-900 mb-3 flex items-start gap-3">
+                  <span className="text-blue-600 font-black">Q.</span>
+                  {item.q}
+                </h3>
+                <p className="text-slate-600 leading-relaxed pl-8">
+                  {item.a}
+                </p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-32 bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-700 text-white text-center px-4 relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
-        <div className="max-w-5xl mx-auto relative z-10">
-          <h2 className="text-4xl lg:text-6xl font-black mb-8 leading-tight drop-shadow-lg">
+      {/* CTA Section - Rich Design */}
+      <section className="py-24 relative overflow-hidden">
+        {/* Background Image with Overlay */}
+        <div className="absolute inset-0 z-0">
+          <img src={ctaBg} alt="CTA Background" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-slate-900/80 mix-blend-multiply"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-slate-900/50"></div>
+        </div>
+
+        <div className="max-w-4xl mx-auto px-4 relative z-10 text-center">
+          <h2 className="text-4xl lg:text-6xl font-black text-white mb-8 leading-tight tracking-tight">
             お子さまの「得意」を、<br />
             AIで最大限に伸ばしませんか？
           </h2>
-          <p className="text-blue-100 text-xl mb-12 max-w-2xl mx-auto">
-            今なら、AIを使った“未来の学び”を無料で体験できます。<br />
+          <p className="text-xl text-blue-100 mb-12 leading-relaxed max-w-2xl mx-auto">
+            今なら、AIを使った"未来の学び"を無料で体験できます。<br />
             席に限りがありますので、お早めにお申し込みください。
           </p>
 
-          <div className="flex flex-col sm:flex-row justify-center gap-6">
-            <button className="px-12 py-6 bg-orange-500 hover:bg-orange-400 text-white text-2xl font-bold rounded-full shadow-2xl hover:shadow-orange-500/50 transition transform hover:-translate-y-1 border-4 border-orange-400/30">
-              無料体験授業に申し込む
-            </button>
-          </div>
-          <p className="mt-8 text-sm text-blue-200 opacity-80">
+          <button className="group relative inline-flex items-center justify-center px-12 py-5 text-lg font-bold text-white transition-all duration-200 bg-gradient-to-r from-orange-500 to-pink-500 rounded-full hover:from-orange-400 hover:to-pink-400 hover:shadow-[0_0_40px_-10px_rgba(249,115,22,0.6)] hover:scale-110 active:scale-95 animate-bounce-subtle">
+            <span className="mr-2">無料体験授業に申し込む</span>
+            <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
+            <style jsx>{`
+              @keyframes poyon {
+                0% { transform: scale(1); }
+                40% { transform: scale(1.15); }
+                50% { transform: scale(0.95); }
+                60% { transform: scale(1.05); }
+                80% { transform: scale(0.98); }
+                100% { transform: scale(1); }
+              }
+              .group:hover {
+                animation: poyon 0.8s ease-in-out both;
+              }
+            `}</style>
+          </button>
+
+          <p className="mt-6 text-slate-400 text-sm">
             勧誘などは一切ございません。安心してお試しください。
           </p>
         </div>
