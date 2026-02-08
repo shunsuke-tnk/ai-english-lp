@@ -1,7 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
 @import "tailwindcss";
 @config "../tailwind.config.js";
-
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
 
 @theme {
     --font-sans: "Noto Sans JP", sans-serif;
@@ -9,4 +8,27 @@
 
 body {
     font-family: var(--font-sans);
+}
+
+/* Animation delay utilities for blob animation */
+.animation-delay-2000 {
+    animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+    animation-delay: 4s;
+}
+
+/* Glowing text animation */
+.glow-text {
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        filter: drop-shadow(0 0 5px rgba(251, 146, 60, 0.4)) drop-shadow(0 0 10px rgba(236, 72, 153, 0.3));
+    }
+    to {
+        filter: drop-shadow(0 0 15px rgba(251, 146, 60, 0.8)) drop-shadow(0 0 30px rgba(236, 72, 153, 0.6));
+    }
 }

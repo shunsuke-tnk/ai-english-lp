@@ -22,20 +22,20 @@ import {
   Code
 } from 'lucide-react';
 
-// Import images
-import heroBg from './assets/images/hero_bg.png';
-import conceptImg from './assets/images/concept_illustration.png';
-import uspImg from './assets/images/usp_illustration.png';
-import featureResearch from './assets/images/feature_research.png';
-import featureEnglish from './assets/images/feature_english_v2.png';
-import featureProgramming from './assets/images/feature_programming_v2.png';
-import featureCreativity from './assets/images/feature_creation_v2.png';
-import ctaBg from './assets/images/cta_bg_rich.png';
-import roadmapStep1 from './assets/images/roadmap_step1.png';
-import roadmapStep2 from './assets/images/roadmap_step2.png';
+// Import images (WebP format for better performance)
+import heroBg from './assets/images/hero_bg.webp';
+import conceptImg from './assets/images/concept_illustration.webp';
+import uspImg from './assets/images/usp_illustration.webp';
+import featureResearch from './assets/images/feature_research.webp';
+import featureEnglish from './assets/images/feature_english_v2.webp';
+import featureProgramming from './assets/images/feature_programming_v2.webp';
+import featureCreativity from './assets/images/feature_creation_v2.webp';
+import ctaBg from './assets/images/cta_bg_rich.webp';
+import roadmapStep1 from './assets/images/roadmap_step1.webp';
+import roadmapStep2 from './assets/images/roadmap_step2.webp';
 // Using existing feature images as fallbacks for now
-import roadmapStep3 from './assets/images/feature_creation_v2.png';
-import roadmapStep4 from './assets/images/feature_research.png';
+import roadmapStep3 from './assets/images/feature_creation_v2.webp';
+import roadmapStep4 from './assets/images/feature_research.webp';
 
 const App = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -82,39 +82,6 @@ const App = () => {
       title: "生み出す力",
       desc: "自分のアイデアを形にする。Webサイトや作品制作を通じて、0から1を生み出す喜びを知ります。",
       image: featureCreativity
-    }
-  ];
-
-  const curriculum = [
-    {
-      step: "01",
-      title: "AIリテラシーと安全な使い方",
-      desc: "まずはAIの仕組みと、嘘やリスクを見抜くための「正しい付き合い方」を学びます。"
-    },
-    {
-      step: "02",
-      title: "プロンプト×英語の基礎",
-      desc: "AIへの命令文（プロンプト）を英語で作成。楽しみながら英語の構文を理解します。"
-    },
-    {
-      step: "03",
-      title: "クリエイティブ実践",
-      desc: "物語作成、プログラミング、画像生成など、自分の「作りたい」をAIと共に実現します。"
-    }
-  ];
-
-  const faqs = [
-    {
-      q: "パソコンに慣れていなくても大丈夫ですか？",
-      a: "はい、全く問題ありません。マウスの持ち方やタイピングの基礎から、AIがサポートしながら楽しく学べます。"
-    },
-    {
-      q: "AIを使うと自分で考えなくなるのではと心配です。",
-      a: "当塾では「答えを教えてもらう」のではなく「AIを壁打ち相手にして思考を深める」使い方を指導します。むしろ思考力は鍛えられます。"
-    },
-    {
-      q: "英語が全くできなくても参加できますか？",
-      a: "はい。翻訳機能を使いながら、少しずつ英語のコマンドに触れていくので、英語への苦手意識があるお子様にこそおすすめです。"
     }
   ];
 
@@ -201,9 +168,9 @@ const App = () => {
               </div>
 
               <h1 className="text-4xl lg:text-7xl font-black text-white leading-tight mb-8 tracking-tight drop-shadow-lg">
-                AIが<br />
-                使いこなせる子は、<br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">すべてが伸びる。</span>
+                AIを<br />
+                <span className="whitespace-nowrap">使いこなせる子は、</span><br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">すべてが伸びる</span>
               </h1>
 
               <p className="text-lg lg:text-xl text-slate-300 mb-10 leading-relaxed max-w-xl font-medium">
@@ -570,7 +537,7 @@ const App = () => {
         <div className="max-w-4xl mx-auto px-4 relative z-10 text-center">
           <h2 className="text-4xl lg:text-6xl font-black text-white mb-8 leading-tight tracking-tight">
             お子さまの「得意」を、<br />
-            AIで最大限に伸ばしませんか？
+            <span className="glow-text inline-block"><span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-pink-400">AI</span></span>で最大限に伸ばしませんか？
           </h2>
           <p className="text-xl text-blue-100 mb-12 leading-relaxed max-w-2xl mx-auto">
             今なら、AIを使った"未来の学び"を無料で体験できます。<br />
